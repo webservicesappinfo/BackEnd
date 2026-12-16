@@ -1,0 +1,12 @@
+{
+  "settings": [
+    {
+      "endpoint": "http://localhost:6008",
+      "options": {
+        "rest": {
+          "endpoint": "http://localhost:6009"
+        }
+      }
+    }
+  ]
+}

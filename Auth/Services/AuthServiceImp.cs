@@ -6,7 +6,6 @@ using Auth.MediatR.Users.Login;
 using Auth.MediatR.Users.LoginGoogle;
 using Auth.MediatR.Users.Logout;
 using MediatR.Users.Register;
-using MobileApiGetway;
 using Auth.Models.DTO.Users;
 using Auth.Models.MediatR.Users.ChangePassword;
 using Auth.Services.Interfaces.Users;
@@ -115,7 +114,7 @@ namespace AuthService.Services
             return reply;
         }
 
-        public override async Task<GoogleLoginReply> GoogleLogin(MobileApiGetway.GoogleLoginRequest request, ServerCallContext context)
+        public override async Task<GoogleLoginReply> GoogleLogin(AuthService.Protos.GoogleLoginRequest request, ServerCallContext context)
         {
             _logger.LogInformation("gRPC GoogleLogin request received");
 

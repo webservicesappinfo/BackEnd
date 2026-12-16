@@ -27,6 +27,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Protobuf Include="..\..\Protos\auth.proto" GrpcServices="None">
+      <Link>Protos\auth.proto</Link>
+    </Protobuf>
     <Protobuf Include="..\..\Protos\mobile_api.proto" GrpcServices="Client">
       <Link>Protos\mobile_api.proto</Link>
     </Protobuf>

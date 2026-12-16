@@ -37,9 +37,6 @@
     <Protobuf Include="..\..\Protos\auth.proto" GrpcServices="Server">
       <Link>Protos\auth.proto</Link>
     </Protobuf>
-	 <Protobuf Include="..\..\Protos\mobile_api.proto" GrpcServices="Server">
-		  <Link>Protos\mobile_api.proto</Link>
-	 </Protobuf>
   </ItemGroup>
 
 </Project>

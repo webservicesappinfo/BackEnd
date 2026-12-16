@@ -7,7 +7,6 @@ using Google.Apis.Auth;
 using MediatR;
 using MediatR.Users.Register;
 using Microsoft.Extensions.Logging;
-using MobileApiGetway;
 using Moq;
 using Auth.MediatR.Users.Login;
 using Auth.MediatR.Users.LoginGoogle;
@@ -190,7 +189,7 @@ namespace AuthService.Tests.Services
         public async Task GoogleLogin_WhenTokenInvalid_ReturnsFailedReply()
         {
             // Arrange
-            var request = new MobileApiGetway.GoogleLoginRequest { IdToken = "invalid-token" };
+            var request = new AuthService.Protos.GoogleLoginRequest { IdToken = "invalid-token" };
 
             _googleAuthServiceMock
                 .Setup(g => g.ValidateTokenAsync("invalid-token"))
@@ -209,7 +208,7 @@ namespace AuthService.Tests.Services
         public async Task GoogleLogin_WhenValid_ReturnsSuccessReply()
         {
             // Arrange
-            var request = new MobileApiGetway.GoogleLoginRequest { IdToken = "valid-google-token" };
+            var request = new AuthService.Protos.GoogleLoginRequest { IdToken = "valid-google-token" };
 
             var payload = new GoogleJsonWebSignature.Payload
             {

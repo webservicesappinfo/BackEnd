@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<Protobuf Include="..\..\Protos\web_api.proto" GrpcServices="Server">
+			<Link>Protos\web_api.proto</Link>
+		</Protobuf>
+		<Protobuf Include="..\..\Protos\auth.proto" GrpcServices="Client">
+			<Link>Protos\auth.proto</Link>
+		</Protobuf>
+	</ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Google.Protobuf" Version="3.21.7" />
+	  <PackageReference Include="Grpc.AspNetCore" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Net.Client" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Tools" Version="2.49.1">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	  <PackageReference Include="MediatR" Version="14.2.0" />
+  </ItemGroup>
+
+</Project>

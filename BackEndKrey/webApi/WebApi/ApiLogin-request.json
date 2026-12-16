@@ -1,0 +1,4 @@
+{
+  "login": "withdrawal Cambridgeshire Unbranded Frozen Shoes",
+  "password": "{{ faker.internet.password }}"
+}

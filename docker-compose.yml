@@ -16,6 +16,23 @@ services:
     networks:
       - some-net
 
+  webapigetway:
+    image: ${DOCKER_REGISTRY-}webapigetway
+    build:
+      context: ..
+      dockerfile: BackEnd/WebApiGetway/Dockerfile
+    environment:
+      - Kestrel__Endpoints__Rest__Url=http://0.0.0.0:8080
+      - Kestrel__Endpoints__Grpc__Url=http://0.0.0.0:80
+      - GrpcServices__AuthService=http://authservice
+    depends_on:
+      - authservice
+    ports:
+      - "6008:80"
+      - "6009:8080"
+    networks:
+      - some-net
+
   userservice:
     image: ${DOCKER_REGISTRY-}userservice
     build:
